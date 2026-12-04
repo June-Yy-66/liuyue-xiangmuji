@@ -158,3 +158,30 @@ ALTER TABLE ly_kb_files ADD COLUMN file_path VARCHAR(300) NOT NULL DEFAULT '' CO
 ```
 
 测试数据说明：本功能的测试数据不使用手工 INSERT，而是通过"上传解析"业务流程自动生成——项目预置了 2 个知识库文件（backend/knowledge/presets/ly_网站使用说明.txt、backend/ly_课程项目简介.txt 所在目录下），启动服务后通过 POST /api/kb/upload 接口上传，即自动写入 ly_kb_files 2 条文件记录和 ly_kb_chunks 若干分块记录（超过 8 条），数据与真实文件一一对应，更具业务意义。手工重建数据库时，只需建表后通过页面上传任意文档即可生成测试数据。
+
+## 2026-11-30 新增：iCity 知识库表（RAG，专属两张表）
+
+```sql
+-- iCity 知识库文件表
+CREATE TABLE IF NOT EXISTS ly_icity_kb_files (
+  id INT AUTO_INCREMENT PRIMARY KEY COMMENT '文件ID',
+  file_name VARCHAR(255) NOT NULL COMMENT '文件名',
+  file_size INT NOT NULL DEFAULT 0 COMMENT '文件大小（字节）',
+  file_type VARCHAR(20) NOT NULL DEFAULT '' COMMENT '文件类型（扩展名）',
+  file_path VARCHAR(500) NOT NULL DEFAULT '' COMMENT '磁盘存储路径',
+  chunk_count INT NOT NULL DEFAULT 0 COMMENT '解析出的分块数量',
+  create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '上传时间'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='iCity知识库文件表';
+
+-- iCity 知识库分块表
+CREATE TABLE IF NOT EXISTS ly_icity_kb_chunks (
+  id INT AUTO_INCREMENT PRIMARY KEY COMMENT '分块ID',
+  file_id INT NOT NULL COMMENT '所属文件ID',
+  chunk_index INT NOT NULL COMMENT '块序号（从1开始）',
+  content TEXT NOT NULL COMMENT '分块文本内容',
+  create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  INDEX idx_icity_kb_file (file_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='iCity知识库分块表';
+```
+
+测试数据说明：测试数据不使用手工 INSERT，而是通过"上传解析"业务流程自动生成——项目预置了 2 个 iCity 知识库文件（backend/knowledge/presets_icity/ly_iCity功能说明书.txt、backend/knowledge/presets_icity/ly_iCity常见问题FAQ.txt），启动服务后通过 POST /api/icity_kb/upload 接口上传，即自动写入 ly_icity_kb_files 2 条文件记录和 ly_icity_kb_chunks 若干分块记录，数据与真实文件一一对应。手工重建数据库时，只需建表后通过页面上传任意文档即可生成测试数据。

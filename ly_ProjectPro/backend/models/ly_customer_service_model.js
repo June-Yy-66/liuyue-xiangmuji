@@ -11,6 +11,7 @@
 const ly_api_key = process.env.QINIU_CUSTOMER_SERVICE_API_KEY;
 const ly_base_url = (process.env.QINIU_CUSTOMER_SERVICE_BASE_URL || 'https://api.qnaigc.com/v1').replace(/\/$/, '');
 const ly_model = process.env.QINIU_CUSTOMER_SERVICE_MODEL || 'qiniu/conatus-free';
+const { ly_is_rate_limit, ly_fallback_chat } = require('./ly_ai_fallback');
 
 // 功能：调用七牛客服模型接口，返回客服回复文本
 // 参数：ly_message 本次用户消息；ly_history 历史对话数组 [{ ly_role, ly_content }]
@@ -47,9 +48,12 @@ async function ly_kefu_chat(ly_message, ly_history) {
     })
   });
 
-  // 接口异常时解析错误信息并抛出
+  // 接口异常时解析错误信息并抛出（七牛限流时自动改用硅基流动兜底）
   const ly_data = await ly_res.json();
   if (!ly_res.ok) {
+    if (ly_is_rate_limit(ly_res.status, ly_data)) {
+      return (await ly_fallback_chat(ly_messages)).ly_reply;
+    }
     throw new Error(ly_data.message || ('七牛客服接口返回 HTTP ' + ly_res.status));
   }
   const ly_reply = ly_data.choices && ly_data.choices[0] && ly_data.choices[0].message && ly_data.choices[0].message.content;

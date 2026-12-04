@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!--
+  作者：ly（刘悦）
+  建立时间：2026-11-04
+  使用大模型：GLM-5.3-FlashX
+  功能名称：汽车导购价格分类新闻列表（一比一还原课堂测试截图）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>汽车导购 · 价格分类</title>
+  <style>
+    /* ========== 全局 ========== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #f5f5f5;
+      padding: 20px 0;
+      color: #4a90e2; /* 其余统一蓝色 */
+    }
+
+    /* 返回首页 */
+    .ly-back-home {
+      display: inline-block;
+      margin: 0 20px 15px;
+      color: #4a90e2;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .ly-back-home:hover { text-decoration: underline; }
+
+    /* ========== 卡片容器 ========== */
+    .ly-card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+
+    /* ========== Tab 按钮栏 ========== */
+    .ly-tab-header {
+      display: flex;
+      border-bottom: 1px solid #e8e8e8;
+      background: #fafafa;
+    }
+    .ly-tab-btn {
+      flex: 1;
+      padding: 12px 0;
+      text-align: center;
+      font-size: 14px;
+      color: #4a90e2; /* 字体始终蓝色 */
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.2s, background 0.2s;
+    }
+    .ly-tab-btn:hover { background: #f0f5ff; }
+    /* 选中状态 —— 底色变白 */
+    .ly-tab-btn.ly-active {
+      color: #4a90e2;
+      background: #fff;
+      font-weight: bold;
+    }
+    /* 选中按钮——上划线高亮 */
+    .ly-tab-btn.ly-active::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 2px;
+      background: #4a90e2;
+    }
+
+    /* ========== Tab 内容区 ========== */
+    .ly-tab-body { padding: 16px 20px 20px; }
+    .ly-tab-panel { display: none; }
+    .ly-tab-panel.ly-active { display: block; }
+
+    /* 大标题 —— 红色 */
+    .ly-big-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #e74c3c;
+      padding: 10px 0 14px;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    /* 新闻列表 —— 每项前有小点 */
+    .ly-news-list { list-style: none; }
+    .ly-news-list li {
+      padding: 11px 0 11px 16px;
+      border-bottom: 1px dashed #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      position: relative;
+    }
+    .ly-news-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 15px;
+      width: 5px;
+      height: 5px;
+      background: #4a90e2;
+      border-radius: 50%;
+    }
+    .ly-news-list li:last-child { border-bottom: none; }
+    .ly-news-title {
+      color: #4a90e2; /* 蓝色 */
+      flex: 1;
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+    .ly-news-title:hover { color: #4a90e2; }
+    .ly-news-date {
+      color: #4a90e2; /* 蓝色 */
+      font-size: 12px;
+      margin-left: 12px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <a href="index.html" class="ly-back-home">← 返回首页</a>
+
+  <!-- 卡片容器 -->
+  <div class="ly-card" id="ly_carGuide">
+
+    <!-- Tab 按钮 -->
+    <div class="ly-tab-header">
+      <button class="ly-tab-btn" data-target="guide">导购</button>
+      <button class="ly-tab-btn" data-target="price39">3-9万</button>
+      <button class="ly-tab-btn" data-target="price917">9-17万</button>
+      <button class="ly-tab-btn" data-target="price1742">17-42万</button>
+      <button class="ly-tab-btn" data-target="suv">SUV</button>
+    </div>
+
+    <!-- Tab 内容 -->
+    <div class="ly-tab-body">
+
+      <!-- 导购（默认） -->
+      <div class="ly-tab-panel" data-tab="guide">
+        <div class="ly-big-title">改变品牌的未来 认识豪华品牌最便宜车型</div>
+        <ul class="ly-news-list">
+          <li><span class="ly-news-title">推荐：X1等城市四驱Style+经济省油的SUV</span><span class="ly-news-date">12/19</span></li>
+          <li><span class="ly-news-title">全景天窗/保养便利 30万齐办齐四驱SUV推荐</span><span class="ly-news-date">12/19</span></li>
+          <li><span class="ly-news-title">最高暴降20万！奥迪Q5等年底特惠SUV盘点</span><span class="ly-news-date">12/18</span></li>
+          <li><span class="ly-news-title">比拼硬实力 8款低配四驱紧凑型SUV性能点评</span><span class="ly-news-date">12/18</span></li>
+          <li><span class="ly-news-title">花钱也能养 SUV 翼博等入门SUV使用手册</span><span class="ly-news-date">12/17</span></li>
+          <li><span class="ly-news-title">最高优惠4.3万 十款15万SUV年末购买推荐</span><span class="ly-news-date">12/16</span></li>
+        </ul>
+      </div>
+
+      <!-- 3-9万 -->
+      <div class="ly-tab-panel" data-tab="price39">
+        <div class="ly-big-title">最低仅4.6万元起 超低价SUV购买价值点评</div>
+        <ul class="ly-news-list">
+          <li><span class="ly-news-title">全民摇号时代?六款低价占号必备车型推荐</span><span class="ly-news-date">12/19</span></li>
+          <li><span class="ly-news-title">凌派/观致等 2019全新热门家用车盘点</span><span class="ly-news-date">12/12</span></li>
+          <li><span class="ly-news-title">坚持高配路线！静态评测华泰路盛E70</span><span class="ly-news-date">12/09</span></li>
+          <li><span class="ly-news-title">买车先看销量 10月份销量前十名轿车盘点</span><span class="ly-news-date">11/29</span></li>
+          <li><span class="ly-news-title">抄底正当时 车展后清仓老款车优惠车型推荐</span><span class="ly-news-date">11/28</span></li>
+          <li><span class="ly-news-title">土豪气质 细数车展那些低价车上的"神器"</span><span class="ly-news-date">11/27</span></li>
+        </ul>
+      </div>
+
+      <!-- 9-17万 -->
+      <div class="ly-tab-panel" data-tab="price917">
+        <div class="ly-big-title">15万级降价谁更值 预算/油耗/空间较量</div>
+        <ul class="ly-news-list">
+          <li><span class="ly-news-title">爸爸去哪？亲子出游适合车型和注意事项</span><span class="ly-news-date">12/20</span></li>
+          <li><span class="ly-news-title">最高暴降20万！奥迪Q5等年底特惠SUV盘点</span><span class="ly-news-date">12/18</span></li>
+          <li><span class="ly-news-title">配置气得背背！传讯GA3碰撞试验图解</span><span class="ly-news-date">12/16</span></li>
+          <li><span class="ly-news-title">高尔夫1 vs 两厢版速腾 配置/动力差异解读</span><span class="ly-news-date">12/17</span></li>
+          <li><span class="ly-news-title">花钱也能养 SUV 翼博等入门SUV使用手册</span><span class="ly-news-date">12/17</span></li>
+          <li><span class="ly-news-title">最高优惠4.3万 十款15万SUV年末购买推荐</span><span class="ly-news-date">12/16</span></li>
+        </ul>
+      </div>
+
+      <!-- 17-42万 -->
+      <div class="ly-tab-panel" data-tab="price1742">
+        <div class="ly-big-title">B级品质满足A级需求 路盛E70亮点详解析</div>
+        <ul class="ly-news-list">
+          <li><span class="ly-news-title">购车必看 凯迪拉克XTS领先型28T深度体验</span><span class="ly-news-date">12/20</span></li>
+          <li><span class="ly-news-title">爸爸去哪？亲子出游适合车型和注意事项</span><span class="ly-news-date">12/19</span></li>
+          <li><span class="ly-news-title">推荐：X1等城市四驱Style+经济省油的SUV</span><span class="ly-news-date">12/19</span></li>
+          <li><span class="ly-news-title">全民摇号时代?六款低价占号必备车型推荐</span><span class="ly-news-date">12/19</span></li>
+          <li><span class="ly-news-title">最高暴降20万！奥迪Q5等年底特惠SUV盘点</span><span class="ly-news-date">12/18</span></li>
+        </ul>
+      </div>
+
+      <!-- SUV -->
+      <div class="ly-tab-panel" data-tab="suv">
+        <div class="ly-big-title">改变品牌的未来 认识豪华品牌最便宜车型</div>
+        <ul class="ly-news-list">
+          <li><span class="ly-news-title">爸爸去哪？亲子出游适合车型和注意事项</span><span class="ly-news-date">12/20</span></li>
+          <li><span class="ly-news-title">推荐：X1等城市四驱Style+经济省油的SUV</span><span class="ly-news-date">12/19</span></li>
+          <li><span class="ly-news-title">全景天窗/保养便利 30万齐办齐四驱SUV推荐</span><span class="ly-news-date">12/19</span></li>
+          <li><span class="ly-news-title">最高暴降20万！奥迪Q5等年底特惠SUV盘点</span><span class="ly-news-date">12/18</span></li>
+          <li><span class="ly-news-title">比拼硬实力 8款低配四驱紧凑型SUV性能点评</span><span class="ly-news-date">12/18</span></li>
+          <li><span class="ly-news-title">新迪欧//图解! 盘点2014中级车大变身</span><span class="ly-news-date">12/17</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 复用外部 Tab 组件 JS -->
+  <script src="js/ly_tab.js"></script>
+  <script>
+    /**
+     * 页面加载后初始化汽车导购 Tab 选项卡
+     * 默认激活"导购"面板
+     * 作者：ly
+     */
+    window.addEventListener('DOMContentLoaded', function () {
+      ly_initTabs('ly_carGuide', 'guide');
+    });
+  </script>
+</body>
+</html>

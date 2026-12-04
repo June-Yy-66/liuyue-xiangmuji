@@ -103,3 +103,19 @@ OpenAI BaseURL：https://api.qnaigc.com/v1 | 大模型名称：GLM-5.3-Flash
 2026-11-25 | 提示词全文：这两个页面也添加进去，分别是图像识别功能测试截图和语音识别功能测试截图 | 大模型名称：GLM-5.3-Flash
 
 2026-11-25 | 提示词全文：这几个功能测试截图要像之前的一样，放在一个html网页中，单独做一个板块来放这个截图 | 大模型名称：GLM-5.3-Flash
+
+2026-11-30 | 提示词全文：使用硅基流动API key创建基本AI应用:AI聊天，Api-key：sk-djqsgiuyrgrnqtpcptiuzzloxuaofhmynsmvaexhamehrzhf，给Icity软件做一个ai聊天 | 大模型名称：GLM-5.3-Flash
+
+2026-11-30 | 提示词全文：使用七牛的 api key 完成在线客服页面：Model ID：qiniu/conatus-free，Api-key：sk-yCJB2klxdHDs2dD1UZnkpofjMWBzjyPZdDRzHki3，OpenAI BaseURL：https://api.qnaigc.com/v1，给Icity软件做一个ai聊天（实测该 key 为 401 无效，改用 backend/.env 中已验证可用的七牛 key 实现） | 大模型名称：GLM-5.3-Flash
+
+2026-11-30 | 提示词全文：完成知识库文件上传功能，构建2个知识库文件，完成基于知识库的问答，支持doc和docx，ppt，完成知识库管理（RAG）：基于本地文件（如 PDF/TXT）上传、解析，构建专属自动客服或问答系统，包括知识库文件上传模块。在控制台输出发送给大模型的数据和接受自大模型的数据。给Icity软件做一个知识库功能 | 大模型名称：GLM-5.3-Flash
+
+2026-11-30 | 提示词全文：他说问答失败（追问原因）——选择方案：七牛免费模型限流时自动切换硅基流动兜底（相同对话内容与人设，前端无感知） | 大模型名称：GLM-5.3-Flash
+
+2026-11-30 | 提示词全文：把这两个页面中所有请求与响应的数据均输出到浏览器控制台（console.log / console.error），便于观察发送给大模型的提示词与返回内容 | 大模型名称：GLM-5.3-Flash
+
+2026-11-30 | 提示词全文：为什么不是这个形式（附参考项目截图：控制台带【标签】的完整提示词/本次调用模型/完整回答/【来源：文件名】格式）——按要求改造 icity_service 与 icity_kb 两页控制台日志格式，新增 ly_llm_model 字段 | 大模型名称：GLM-5.3-Flash
+2026-12-04 13:53:49 | GLM-5.3-Flash
+提示词：将 d:\June_css\220刘悦\june\index.html 和 d:\June_css\index.html 这两个添加在一块，要求点开一个链接能看见所有课堂任务
+执行：在 ly_ProjectPro/frontend/index.html 新增「课堂实践任务」板块，收录 01~11 全部课堂任务入口与课堂实践目录页链接
+

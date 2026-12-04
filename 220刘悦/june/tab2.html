@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<!--
+  作者：刘悦
+  建立时间：2026-11-04
+  使用大模型：GLM-5.3-FlashX
+  功能名称：新闻 Tab 选项卡演示页面（国内/省内/国际/最热）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新闻 Tab 选项卡</title>
+  <style>
+    /* ========== 页面基础样式 ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Microsoft YaHei", sans-serif;
+      background: #f4f6f9;
+      padding: 30px 20px;
+      color: #4a90e2; /* 其余统一蓝色 */
+    }
+
+    /* 返回首页链接 */
+    .ly-back-home {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #4a90e2;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .ly-back-home:hover { text-decoration: underline; }
+
+    /* 页面大标题 —— 红色 */
+    .ly-page-title {
+      text-align: center;
+      color: #e74c3c;
+      margin-bottom: 30px;
+    }
+
+    /* ========== Tab 容器 ========== */
+    .ly-tab-container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    /* Tab 按钮栏 */
+    .ly-tab-header {
+      display: flex;
+      border-bottom: 2px solid #eee;
+    }
+    .ly-tab-btn {
+      flex: 1;
+      padding: 16px 0;
+      text-align: center;
+      cursor: pointer;
+      font-size: 15px;
+      color: #4a90e2; /* 字体始终蓝色 */
+      background: #fafafa;
+      border: none;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+    .ly-tab-btn:hover {
+      background: #f0f5ff;
+    }
+    /* 选中状态 —— 底色变白 */
+    .ly-tab-btn.ly-active {
+      color: #4a90e2;
+      background: #fff;
+      font-weight: bold;
+    }
+    /* 选中按钮——上划线高亮 */
+    .ly-tab-btn.ly-active::after {
+      content: '';
+      position: absolute;
+      left: 20%;
+      right: 20%;
+      top: 0;
+      height: 3px;
+      background: #4a90e2;
+      border-radius: 2px;
+    }
+
+    /* ========== Tab 内容区 ========== */
+    .ly-tab-body {
+      padding: 24px;
+    }
+    .ly-tab-panel {
+      display: none;
+      line-height: 1.8;
+      color: #4a90e2; /* 其余统一蓝色 */
+    }
+    .ly-tab-panel.ly-active {
+      display: block;
+      animation: ly-fadeIn 0.35s ease;
+    }
+    @keyframes ly-fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 示例新闻条目 —— 前有小点 */
+    .ly-news-item {
+      padding: 10px 0 10px 16px;
+      border-bottom: 1px dashed #eee;
+      position: relative;
+    }
+    .ly-news-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 6px;
+      height: 6px;
+      background: #4a90e2;
+      border-radius: 50%;
+    }
+    .ly-news-item:last-child { border-bottom: none; }
+    .ly-news-title { color: #4a90e2; font-weight: 500; }
+    .ly-news-meta  { color: #4a90e2; font-size: 12px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- 返回首页 -->
+  <a href="index.html" class="ly-back-home">← 返回首页</a>
+
+  <h1 class="ly-page-title">📰 新闻 Tab 选项卡演示</h1>
+
+  <!-- Tab 容器：id 用于 JS 初始化 -->
+  <div class="ly-tab-container" id="ly_newsTabs">
+
+    <!-- Tab 按钮栏 -->
+    <div class="ly-tab-header">
+      <button class="ly-tab-btn" data-target="domestic">国内新闻</button>
+      <button class="ly-tab-btn" data-target="province">省内新闻</button>
+      <button class="ly-tab-btn" data-target="international">国际新闻</button>
+      <button class="ly-tab-btn" data-target="hot">最热新闻</button>
+    </div>
+
+    <!-- Tab 内容区 -->
+    <div class="ly-tab-body">
+
+      <!-- 国内新闻 -->
+      <div class="ly-tab-panel" data-tab="domestic">
+        <div class="ly-news-item">
+          <div class="ly-news-title">全国多地迎来入秋首场降温，北方气温降至 10℃ 以下</div>
+          <div class="ly-news-meta">新华社 · 2 小时前</div>
+        </div>
+        <div class="ly-news-item">
+          <div class="ly-news-title">教育部发布新课标修订方案，增加人工智能与信息科技内容</div>
+          <div class="ly-news-meta">人民日报 · 5 小时前</div>
+        </div>
+        <div class="ly-news-item">
+          <div class="ly-news-title">高铁建设新突破：成渝中线首座千米级桥梁合龙</div>
+          <div class="ly-news-meta">央视新闻 · 今日</div>
+        </div>
+      </div>
+
+      <!-- 省内新闻 -->
+      <div class="ly-tab-panel" data-tab="province">
+        <div class="ly-news-item">
+          <div class="ly-news-title">浙江省科技创新大会召开，发布 2026 年科技扶持政策</div>
+          <div class="ly-news-meta">浙江日报 · 1 小时前</div>
+        </div>
+        <div class="ly-news-item">
+          <div class="ly-news-title">杭州亚运会场馆全部完成改造，即将投入赛后利用</div>
+          <div class="ly-news-meta">都市快报 · 3 小时前</div>
+        </div>
+      </div>
+
+      <!-- 国际新闻 -->
+      <div class="ly-tab-panel" data-tab="international">
+        <div class="ly-news-item">
+          <div class="ly-news-title">联合国气候变化大会达成新协议，承诺 2035 年减排 60%</div>
+          <div class="ly-news-meta">BBC · 4 小时前</div>
+        </div>
+        <div class="ly-news-item">
+          <div class="ly-news-title">全球央行年会召开，多家央行暗示 2026 年降息节奏</div>
+          <div class="ly-news-meta">Reuters · 今日</div>
+        </div>
+      </div>
+
+      <!-- 最热新闻 -->
+      <div class="ly-tab-panel" data-tab="hot">
+        <div class="ly-news-item">
+          <div class="ly-news-title">🏆 中国队夺得世锦赛金牌，网友：这波太强了！</div>
+          <div class="ly-news-meta">热搜榜 No.1 · 今日</div>
+        </div>
+        <div class="ly-news-item">
+          <div class="ly-news-title">周末出游高峰来临，多地景区门票预约量破百万</div>
+          <div class="ly-news-meta">热搜榜 No.3 · 今日</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 外部引入可复用 Tab 组件 JS -->
+  <script src="js/ly_tab.js"></script>
+  <script>
+    /**
+     * 页面加载完成后初始化 Tab 选项卡
+     * 调用可复用的 ly_initTabs 函数，指定容器 id 和默认激活项
+     */
+    window.addEventListener('DOMContentLoaded', function () {
+      // 国内新闻（domestic）设为默认选项
+      ly_initTabs('ly_newsTabs', 'domestic');
+    });
+  </script>
+
+</body>
+</html>

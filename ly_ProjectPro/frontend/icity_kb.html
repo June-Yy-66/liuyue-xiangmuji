@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  姓名：刘悦 | 学号：24002120220
+  时间：2026-11-30 | 大模型：GLM-5.3-Flash
+  功能名称：iCity 知识库页（RAG）
+  功能说明：iCity 智慧城市软件的专属知识库：文件上传（支持 txt/md/pdf/doc/docx/pptx，
+            .ppt 需另存为 .pptx）、文件管理（列表/删除）、基于知识库的 RAG 问答
+            （答案附引用来源），后端接口 /api/icity_kb/*（七牛大模型）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iCity 知识库 - 刘悦的项目集</title>
+  <!-- 内嵌 favicon，避免浏览器请求 favicon.ico 出现 404 报错 -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E📚%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/ly_icity_kb.css">
+</head>
+<body>
+  <main class="ly_main">
+    <a class="ly_back" href="index.html">← 返回首页</a>
+
+    <h1 class="ly_title">iCity 知识库（RAG）</h1>
+    <p class="ly_desc">iCity 智慧城市软件专属知识库：上传软件文档构建专属问答系统，答案基于知识库生成并附引用来源。接口：<span class="ly_api_url">/api/icity_kb/upload · /api/icity_kb/ask</span></p>
+
+    <!-- 模块一：知识库文件上传 -->
+    <section class="ly_card">
+      <h2 class="ly_card_title">① 知识库文件上传</h2>
+      <div id="ly_drop_zone" class="ly_drop_zone">
+        <p class="ly_drop_icon">📁</p>
+        <p class="ly_drop_text">点击选择或拖拽文件到此处上传</p>
+        <p class="ly_drop_hint">支持 txt / md / pdf / doc / docx / pptx，10MB 以内（.ppt 请先另存为 .pptx）</p>
+        <input type="file" id="ly_file_input" accept=".txt,.md,.pdf,.doc,.docx,.pptx" style="display:none;">
+      </div>
+      <div id="ly_upload_tip" class="ly_tip" style="display:none;"></div>
+    </section>
+
+    <!-- 模块二：知识库文件管理 -->
+    <section class="ly_card">
+      <h2 class="ly_card_title">② 知识库文件管理</h2>
+      <div id="ly_file_list" class="ly_file_list">加载中...</div>
+    </section>
+
+    <!-- 模块三：基于知识库的问答 -->
+    <section class="ly_card">
+      <h2 class="ly_card_title">③ 知识库问答</h2>
+      <div id="ly_chat_box" class="ly_chat_box">
+        <div class="ly_msg ly_msg_ai">
+          <div class="ly_bubble">您好，我是 iCity 知识库助手小i 😊 上传文档后，关于 iCity 功能与使用的问题都可以问我，我会依据知识库内容回答并附上来源～</div>
+        </div>
+      </div>
+      <div class="ly_quick_row">
+        <button class="ly_quick_btn" type="button">iCity 有哪些核心功能？</button>
+        <button class="ly_quick_btn" type="button">怎么缴纳水电费？</button>
+        <button class="ly_quick_btn" type="button">乘车码刷不出来怎么办？</button>
+      </div>
+      <div class="ly_input_row">
+        <textarea id="ly_input" class="ly_input" rows="1" placeholder="输入问题，Enter 发送"></textarea>
+        <button id="ly_send_btn" class="ly_send_btn" type="button">提问</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/ly_icity_kb.js"></script>
+</body>
+</html>

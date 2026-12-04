@@ -34,6 +34,9 @@ const ly_visionRouter = require('./ly_vision');
 
 // 挂载语音识别相关路由（/api/asr/...）
 const ly_asrRouter = require('./ly_asr');
+const ly_icityRouter = require('./ly_icity');
+const ly_icity_serviceRouter = require('./ly_icity_service');
+const ly_icity_kbRouter = require('./ly_icity_kb');
 
 const ly_router = express.Router();
 ly_router.use('/database', ly_databaseRouter);
@@ -45,6 +48,9 @@ ly_router.use('/customer_service', ly_customer_serviceRouter);
 ly_router.use('/kb', ly_kbRouter);
 ly_router.use('/vision', ly_visionRouter);
 ly_router.use('/asr', ly_asrRouter);
+ly_router.use('/icity', ly_icityRouter);
+ly_router.use('/icity', ly_icity_serviceRouter);
+ly_router.use('/icity_kb', ly_icity_kbRouter);
 
 // 健康检查接口：验证服务与跨域是否正常
 ly_router.get('/health', (req, res) => {

@@ -1,26 +1,236 @@
 <!DOCTYPE html>
+<!--
+  作者：刘悦
+  建立时间：2026-12-07
+  使用大模型：GLM-5.3-Flash
+  功能名称：icity·我的日记页面 1:1 还原（底部导航沿用原 5 个 SVG 图标，日记大图用图 2 替换）
+-->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>底部导航栏</title>
-  <!-- 标准 iconfont 在线引用；本页内嵌 SVG 符号作为可直接运行的图标定义。 -->
-  <script src="https://at.alicdn.com/t/c/font_5231925_850t2obw1nj.js"></script>
+  <title>icity · 我的日记</title>
   <style>
     * { box-sizing: border-box; }
 
     html, body { min-height: 100%; }
 
     body {
-      display: flex;
-      min-height: 100vh;
       margin: 0;
-      align-items: flex-end;
-      justify-content: center;
-      background: #f0eef0;
+      background: #efefef;
       font-family: Arial, "Microsoft YaHei", sans-serif;
     }
 
+    /* 返回首页入口（项目规则要求，弱化不破坏版式） */
+    .ly_back {
+      position: fixed;
+      z-index: 30;
+      top: 6px;
+      left: 6px;
+      padding: 3px 10px;
+      color: #fff;
+      background: rgba(0, 0, 0, .35);
+      border-radius: 999px;
+      font-size: 11px;
+      text-decoration: none;
+      opacity: .55;
+    }
+
+    /* 手机页面容器 */
+    .ly_page {
+      max-width: 430px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #efefef;
+    }
+
+    /* ── 顶部深色标题栏 ── */
+    .ly_topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 14px;
+      background: #333;
+    }
+
+    .ly_logo {
+      color: #fff;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .ly_logo span { font-weight: 400; }
+
+    .ly_top-icons {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ly_top-icons svg { display: block; width: 24px; height: 24px; color: #fff; }
+
+    /* ── 通用白色卡片 ── */
+    .ly_card {
+      margin: 8px 8px 0;
+      background: #fff;
+      border-radius: 12px;
+    }
+
+    /* 写点什么输入卡 */
+    .ly_compose {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 14px 26px;
+    }
+
+    .ly_avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex: none;
+    }
+
+    .ly_compose-text { color: #9a9a9a; font-size: 16px; }
+
+    /* ── 生日卡横幅 ── */
+    .ly_birthday {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 8px 0;
+      padding: 14px 12px;
+      background: linear-gradient(95deg, #f2f8ff 0%, #d9ecff 55%, #c3e0ff 100%);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .ly_bd-close {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      border: 0;
+      background: transparent;
+      color: #8aa5c0;
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px;
+    }
+
+    .ly_bd-left { min-width: 0; }
+
+    .ly_bd-title { color: #16324f; font-size: 17px; font-weight: 800; }
+
+    .ly_bd-title .ly_bd-logo { font-weight: 900; letter-spacing: .5px; }
+
+    .ly_bd-user {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      color: #2a4a6b;
+      font-size: 13px;
+    }
+
+    .ly_bd-user img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex: none;
+    }
+
+    /* 行星插画 */
+    .ly_bd-planets { position: relative; width: 118px; height: 62px; flex: none; }
+
+    .ly_bd-planets svg { display: block; width: 100%; height: 100%; }
+
+    /* 立即启用按钮 */
+    .ly_bd-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      display: inline-block;
+      padding: 6px 14px;
+      color: #fff;
+      background: linear-gradient(90deg, #f2568f, #f973a8);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 3px 8px rgba(242, 86, 143, .35);
+    }
+
+    /* ── 日记条目卡 ── */
+    .ly_entry {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .ly_entry-info { min-width: 0; flex: 1; }
+
+    .ly_entry-name { color: #222; font-size: 16px; font-weight: 700; }
+
+    .ly_entry-at { margin-top: 3px; color: #a5a5a5; font-size: 12px; }
+
+    .ly_entry-date {
+      flex: none;
+      color: #8f8f8f;
+      font-size: 14px;
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    /* ── 日记大图（图 2）── */
+    .ly_photo {
+      position: relative;
+      margin: 0;
+    }
+
+    .ly_photo img {
+      display: block;
+      width: 100%;
+      height: 560px;
+      object-fit: cover;
+    }
+
+    /* 图片底部天气与操作栏 */
+    .ly_weatherbar {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 12px;
+      background: rgba(243, 243, 243, .92);
+      color: #5c5c5c;
+      font-size: 14px;
+    }
+
+    .ly_weatherbar .ly_wb-city { display: flex; align-items: center; gap: 6px; }
+
+    .ly_wb-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: auto;
+      color: #4b4b4b;
+    }
+
+    .ly_wb-icons svg { display: block; width: 17px; height: 17px; }
+
+    .ly_wb-time { display: flex; align-items: center; gap: 4px; }
+
+    /* ── 底部导航（图标与之前完全一致）── */
     .bottom-nav {
       position: fixed;
       z-index: 10;
@@ -39,6 +249,7 @@
     }
 
     .nav-item {
+      position: relative;
       display: grid;
       min-width: 0;
       flex: 1;
@@ -58,6 +269,21 @@
       height: 30px;
     }
 
+    /* 日记页首项：蓝色 + 下方小蓝点 */
+    .nav-item-diary { color: #4a7dcf; }
+
+    .nav-item-diary::after {
+      position: absolute;
+      bottom: 3px;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: #4a7dcf;
+      border-radius: 50%;
+      content: "";
+      transform: translateX(-50%);
+    }
+
     .nav-item-active {
       height: 54px;
       color: #78a2d9;
@@ -70,20 +296,20 @@
       height: 40px;
     }
 
-    .nav-avatar { width: 34px; height: 34px; }
-
     @media (max-width: 520px) {
+      .ly_photo img { height: 62vh; }
       .bottom-nav { height: calc(64px + env(safe-area-inset-bottom, 0px)); }
       .nav-item { height: 46px; }
       .nav-icon { width: 28px; height: 28px; }
       .nav-item-active { height: 52px; }
       .nav-item-active .nav-icon { width: 38px; height: 38px; }
-      .nav-avatar { width: 32px; height: 32px; }
     }
   </style>
 </head>
 <body>
-  <!-- 学号姓名：liuyue24002120220 -->
+  <a class="ly_back" href="../index.html">返回首页</a>
+
+  <!-- 图标定义：底部 5 个导航图标沿用之前的 SVG 符号；顶部与天气栏图标为本页新增内嵌 SVG -->
   <svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
     <symbol id="icon-shu" viewBox="0 0 48 48">
       <path fill="currentColor" d="M12 6h29L28 37H4L12 6Zm-5 34h26l-2.5 4H4l3-4Z"/>
@@ -108,8 +334,116 @@
     </symbol>
   </svg>
 
+  <div class="ly_page">
+    <!-- 顶部深色标题栏：icity·我的日记 + 三个功能图标 -->
+    <header class="ly_topbar">
+      <div class="ly_logo">icity<span>·我的日记</span></div>
+      <div class="ly_top-icons">
+        <!-- 日历（数字 3） -->
+        <svg viewBox="0 0 24 24" aria-label="日历">
+          <rect x="3" y="4" width="18" height="17" rx="3" fill="#fff"/>
+          <rect x="3" y="4" width="18" height="5" rx="3" fill="#e8e8e8"/>
+          <text x="12" y="18" text-anchor="middle" font-size="10" font-weight="700" fill="#333">3</text>
+        </svg>
+        <!-- 放大镜 -->
+        <svg viewBox="0 0 24 24" aria-label="搜索">
+          <circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          <path d="m15.5 15.5 4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <!-- 星标日历 -->
+        <svg viewBox="0 0 24 24" aria-label="星标日历">
+          <rect x="3" y="4" width="18" height="17" rx="3" fill="#fff"/>
+          <rect x="3" y="4" width="18" height="5" rx="3" fill="#e8e8e8"/>
+          <path d="m12 10 1.35 2.74 3.02.44-2.18 2.13.51 3.01L12 16.9l-2.7 1.42.51-3.01-2.18-2.13 3.02-.44L12 10Z" fill="#333"/>
+        </svg>
+      </div>
+    </header>
+
+    <!-- 写点什么输入卡 -->
+    <section class="ly_card ly_compose">
+      <img class="ly_avatar" src="img/ly_avatar.jpg" alt="我的头像">
+      <span class="ly_compose-text">写点什么</span>
+    </section>
+
+    <!-- 生日卡横幅：行星插画 + 立即启用 -->
+    <section class="ly_birthday" id="ly_birthday">
+      <div class="ly_bd-left">
+        <div class="ly_bd-title"><span class="ly_bd-logo">icity</span>·生日卡</div>
+        <div class="ly_bd-user">
+          <img src="img/ly_avatar.jpg" alt="头像">
+          <span>我来到地球的日子</span>
+        </div>
+      </div>
+      <div class="ly_bd-planets" aria-hidden="true">
+        <svg viewBox="0 0 118 62">
+          <ellipse cx="59" cy="31" rx="54" ry="16" fill="none" stroke="#9fc6ee" stroke-width="1" opacity=".7"/>
+          <ellipse cx="59" cy="31" rx="40" ry="10" fill="none" stroke="#9fc6ee" stroke-width="1" opacity=".5"/>
+          <circle cx="59" cy="31" r="11" fill="#f5a623"/>
+          <circle cx="59" cy="27" r="3.5" fill="#f8b84a" opacity=".85"/>
+          <circle cx="16" cy="24" r="4" fill="#7f6bd8"/>
+          <circle cx="30" cy="44" r="3" fill="#5aa9e6"/>
+          <circle cx="92" cy="20" r="5" fill="#e8734a"/>
+          <ellipse cx="92" cy="20" rx="8" ry="2.2" fill="none" stroke="#e8a13c" stroke-width="1.2" transform="rotate(-18 92 20)"/>
+          <circle cx="104" cy="38" r="3.4" fill="#48b884"/>
+          <circle cx="44" cy="14" r="2.2" fill="#f2c14e"/>
+        </svg>
+      </div>
+      <a class="ly_bd-btn" href="javascript:;">立即启用 ›</a>
+      <!-- 关闭横幅按钮 -->
+      <button class="ly_bd-close" type="button" aria-label="关闭生日卡" onclick="ly_closeBanner()">✕</button>
+    </section>
+
+    <!-- 日记条目：六月雨 -->
+    <article class="ly_card ly_entry">
+      <img class="ly_avatar" src="img/ly_avatar.jpg" alt="六月雨的头像">
+      <div class="ly_entry-info">
+        <div class="ly_entry-name">六月雨</div>
+        <div class="ly_entry-at">@xiaoxiaoliuyue</div>
+      </div>
+      <div class="ly_entry-date">12月4日 · 星期五<br>2026</div>
+    </article>
+
+    <!-- 日记大图（图 2）+ 底部天气操作栏 -->
+    <figure class="ly_photo">
+      <img src="img/ly_diary.jpg" alt="海边夜景日记照片">
+      <div class="ly_weatherbar">
+        <span class="ly_wb-city">
+          <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <path fill="currentColor" d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 8.3 4.5 4.5 0 0 1 17.5 18H7Z"/>
+          </svg>
+          大连市 11°C
+        </span>
+        <span class="ly_wb-icons">
+          <svg viewBox="0 0 24 24" aria-label="隐私锁">
+            <rect x="5" y="10" width="14" height="10" rx="2.5" fill="currentColor"/>
+            <path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="2.2"/>
+          </svg>
+          <svg viewBox="0 0 24 24" aria-label="喜欢">
+            <path fill="currentColor" d="M12 20.5 4.7 13.4a4.6 4.6 0 0 1 6.5-6.5l.8.8.8-.8a4.6 4.6 0 0 1 6.5 6.5L12 20.5Z"/>
+          </svg>
+          <svg viewBox="0 0 24 24" aria-label="评论">
+            <path fill="currentColor" d="M12 4a8 8 0 0 1 8 8 8 8 0 0 1-8 8H5.5L3 22V12a8 8 0 0 1 9-8Z"/>
+          </svg>
+          <span class="ly_wb-time">
+            <svg viewBox="0 0 24 24" aria-label="时间">
+              <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M12 7v5.2l3.4 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+            14:03
+          </span>
+          <svg viewBox="0 0 24 24" aria-label="更多">
+            <circle cx="12" cy="5" r="1.8" fill="currentColor"/>
+            <circle cx="12" cy="12" r="1.8" fill="currentColor"/>
+            <circle cx="12" cy="19" r="1.8" fill="currentColor"/>
+          </svg>
+        </span>
+      </div>
+    </figure>
+  </div>
+
+  <!-- 底部导航：图标与之前保持一致（书本 / 地球 / 画笔 / 消息 / 用户） -->
   <nav class="bottom-nav" aria-label="底部导航">
-    <button class="nav-item" type="button" aria-label="书本">
+    <button class="nav-item nav-item-diary" type="button" aria-label="日记书本">
       <svg class="nav-icon" aria-hidden="true"><use href="#icon-shu"></use></svg>
     </button>
     <button class="nav-item" type="button" aria-label="地球">
@@ -122,8 +456,17 @@
       <svg class="nav-icon" aria-hidden="true"><use href="#icon-xiaoxi"></use></svg>
     </button>
     <button class="nav-item" type="button" aria-label="用户头像">
-      <svg class="nav-icon nav-avatar" aria-hidden="true"><use href="#icon-yonghu"></use></svg>
+      <svg class="nav-icon" aria-hidden="true"><use href="#icon-yonghu"></use></svg>
     </button>
   </nav>
+
+  <script>
+    /**
+     * 关闭生日卡横幅：点击横幅右上角的 ✕ 后隐藏整个横幅区域
+     */
+    function ly_closeBanner() {
+      document.getElementById('ly_birthday').style.display = 'none';
+    }
+  </script>
 </body>
 </html>
